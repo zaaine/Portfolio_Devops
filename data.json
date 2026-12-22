@@ -1,0 +1,318 @@
+{
+  "profile": {
+    "name": "Aziz Zaaine",
+    "intro": "Développeur Full Stack diplômé Bac+4 en conception et développement d'applications, actuellement étudiant en administration système et DevOps de niveau Bac+4. Je conçois des applications, déploie des services et automatise des infrastructures informatiques.",
+    "about": "Titulaire d'un Bac+4 en conception et développement d'applications (CDA), je poursuis actuellement une formation de niveau Bac+4 en administration système et DevOps afin de développer une double compétence en développement logiciel et infrastructure informatique. Mon parcours s'articule autour de l'administration des systèmes Linux, des réseaux, de la sécurité, de l'automatisation et de l'Infrastructure as Code (IaC). Mon objectif est de maîtriser l'ensemble du cycle de vie d'une application, de sa conception à son exploitation. Fort de 13 années d'expérience en management, j'associe compétences techniques, leadership, rigueur, autonomie et compréhension des enjeux opérationnels de l'entreprise.",
+    "contactText": "Actuellement en formation Bac+4 en administration système et DevOps, je suis ouvert aux opportunités professionnelles me permettant de mettre en pratique ma double compétence en développement applicatif et infrastructure informatique.",
+    "email": "contact@zaaine.com"
+  },
+  "skills": [
+    {
+      "name": "Ansible & IaC",
+      "level": 75
+    },
+    {
+      "name": "Linux & Ubuntu Server",
+      "level": 80
+    },
+    {
+      "name": "SSH & SCP",
+      "level": 85
+    },
+    {
+      "name": "YAML & Jinja2",
+      "level": 75
+    },
+    {
+      "name": "Bash & Systemd",
+      "level": 75
+    },
+    {
+      "name": "Nginx & Apache2",
+      "level": 75
+    },
+    {
+      "name": "Réseaux TCP/IP",
+      "level": 70
+    },
+    {
+      "name": "VirtualBox & Virtualisation",
+      "level": 80
+    },
+    {
+      "name": "Git & GitHub",
+      "level": 85
+    },
+    {
+      "name": "Python",
+      "level": 60
+    },
+    {
+      "name": "JavaScript",
+      "level": 85
+    },
+    {
+      "name": "React & Redux",
+      "level": 85
+    },
+    {
+      "name": "Node.js & Express",
+      "level": 80
+    },
+    {
+      "name": "HTML & CSS",
+      "level": 95
+    },
+    {
+      "name": "PostgreSQL & MariaDB",
+      "level": 75
+    },
+    {
+      "name": "MongoDB",
+      "level": 80
+    },
+    {
+      "name": "Ollama & LLM",
+      "level": 70
+    }
+  ],
+  "projects": [
+    {
+      "title": "Générateur de playbooks Ansible",
+      "description": "Conception d'un outil de génération automatisée de playbooks Ansible avec Python et Jinja2. L'objectif est de standardiser les configurations, de réduire les erreurs humaines et de faciliter le déploiement reproductible des infrastructures. Une approche associant développement logiciel et Infrastructure as Code.",
+      "technologies": [
+        "Python",
+        "Ansible",
+        "Jinja2",
+        "YAML",
+        "IaC",
+        "Git"
+      ],
+      "symbol": "IaC",
+      "link": "",
+      "category": "DevOps",
+      "featured": true,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "Automatisation et déploiement de services avec Ansible",
+      "description": "Mise en place d'une architecture Ansible composée d'un nœud de contrôle et de plusieurs machines administrées. Automatisation de l'installation, de la configuration et de la vérification des services. Exploitation des inventaires, variables, templates Jinja2, handlers et principes d'idempotence. Diagnostic et résolution des conflits entre services web.",
+      "technologies": [
+        "Ansible",
+        "Linux",
+        "Nginx",
+        "Apache2",
+        "MariaDB",
+        "Redis",
+        "Cron",
+        "Systemd"
+      ],
+      "symbol": "OPS",
+      "link": "",
+      "category": "DevOps",
+      "featured": true,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "Architecture client-serveur SSH sécurisée",
+      "description": "Déploiement d'une infrastructure Linux permettant l'administration distante sécurisée. Configuration d'OpenSSH, authentification par clés ED25519, gestion des utilisateurs et groupes, permissions Linux et restriction des accès. Mise en place de transferts SCP et de sauvegardes avec vérification d'intégrité SHA-256.",
+      "technologies": [
+        "Ubuntu Server",
+        "OpenSSH",
+        "SCP",
+        "ED25519",
+        "Bash",
+        "SHA-256"
+      ],
+      "symbol": "SSH",
+      "link": "",
+      "category": "Systèmes & Réseaux",
+      "featured": false,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "Administration et sécurisation des systèmes Linux",
+      "description": "Administration d'environnements Linux physiques et virtualisés. Gestion des utilisateurs, des permissions, des processus, des services et des ressources système. Configuration du pare-feu UFW, analyse des journaux, diagnostic réseau et résolution d'incidents techniques.",
+      "technologies": [
+        "Linux",
+        "Ubuntu",
+        "Bash",
+        "Systemd",
+        "UFW",
+        "Journalctl",
+        "TCP/IP"
+      ],
+      "symbol": "SYS",
+      "link": "",
+      "category": "Systèmes & Réseaux",
+      "featured": false,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "Déploiement d'une intelligence artificielle locale",
+      "description": "Installation et exploitation de modèles de langage en local avec Ollama. Étude des architectures de déploiement, des ressources matérielles et des enjeux de confidentialité. Analyse des risques de sécurité associés aux LLM et découverte des recommandations OWASP.",
+      "technologies": [
+        "Ollama",
+        "Linux",
+        "LLM",
+        "IA locale",
+        "OWASP"
+      ],
+      "symbol": "AI",
+      "link": "",
+      "category": "IA",
+      "featured": false,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "Laboratoire réseau et virtualisation",
+      "description": "Construction d'un environnement de laboratoire composé de plusieurs machines virtuelles Linux. Configuration des interfaces réseau, des modes NAT et Bridge, diagnostic des communications et administration distante. Environnement dédié à l'expérimentation et à la validation des configurations.",
+      "technologies": [
+        "VirtualBox",
+        "Ubuntu Server",
+        "TCP/IP",
+        "DHCP",
+        "NAT",
+        "Bridge",
+        "SSH"
+      ],
+      "symbol": "NET",
+      "link": "",
+      "category": "Systèmes & Réseaux",
+      "featured": false,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "Sauvegarde et restauration à distance",
+      "description": "Mise en place d'une procédure de sauvegarde et de restauration entre plusieurs machines Linux. Création d'archives compressées, transfert sécurisé, contrôle d'intégrité et validation des données restaurées. Une démarche orientée fiabilité et continuité de service.",
+      "technologies": [
+        "Linux",
+        "Bash",
+        "Tar",
+        "Gzip",
+        "SCP",
+        "SHA-256"
+      ],
+      "symbol": "BAK",
+      "link": "",
+      "category": "DevOps",
+      "featured": false,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "BestDeals — Application Full Stack",
+      "description": "Projet de conception et de développement d'une application web Full Stack. Mise en pratique de l'architecture applicative, de la séparation des responsabilités et de l'organisation des composants logiciels.",
+      "technologies": [
+        "JavaScript",
+        "Full Stack",
+        "API REST",
+        "Git"
+      ],
+      "symbol": "APP",
+      "link": "",
+      "category": "Full Stack",
+      "featured": false,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "ArgentBank — Application bancaire",
+      "description": "Développement d'une interface bancaire avec authentification sécurisée, communication avec une API REST et gestion centralisée de l'état applicatif. Mise en œuvre des jetons JWT et de la gestion des sessions utilisateurs.",
+      "technologies": [
+        "React",
+        "Redux Toolkit",
+        "JavaScript",
+        "API REST",
+        "JWT"
+      ],
+      "symbol": "API",
+      "link": "",
+      "category": "Full Stack",
+      "featured": false,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "Go-Fullstack — API REST sécurisée",
+      "description": "Conception d'une API REST avec gestion de l'authentification, protection des routes, hachage des mots de passe et persistance des données. Application des bonnes pratiques de développement backend et de sécurité applicative.",
+      "technologies": [
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "JWT",
+        "Bcrypt"
+      ],
+      "symbol": "SEC",
+      "link": "",
+      "category": "Full Stack",
+      "featured": false,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "Resto-Cmd — Application de restauration",
+      "description": "Développement d'une application web orientée restauration et gestion des commandes. Mise en pratique de la conception applicative, de la logique métier et des interactions utilisateurs.",
+      "technologies": [
+        "JavaScript",
+        "Full Stack",
+        "API REST",
+        "Git"
+      ],
+      "symbol": "WEB",
+      "link": "",
+      "category": "Full Stack",
+      "featured": false,
+      "github": "",
+      "demo": "",
+      "documentation": "",
+      "architecture": ""
+    },
+    {
+      "title": "Portfolio Full Stack",
+      "category": "Full Stack",
+      "featured": false,
+      "description": "Conception, développement et déploiement d'un portfolio professionnel présentant mes réalisations Full Stack, mes compétences techniques et mon parcours.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "SEO",
+        "Déploiement web",
+        "React"
+      ],
+      "symbol": "WEB",
+      "github": "",
+      "demo": "https://portfolio.zaaine.com",
+      "documentation": "",
+      "link": "https://portfolio.zaaine.com",
+      "architecture": ""
+    }
+  ]
+}

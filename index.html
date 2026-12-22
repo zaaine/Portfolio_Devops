@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aziz Zaaine, développeur Full Stack diplômé Bac+4 CDA et étudiant Bac+4 en administration système et DevOps. Projets Linux, Ansible, automatisation et Infrastructure as Code.">
+  <meta name="author" content="Aziz Zaaine">
+  <meta name="theme-color" content="#060816">
+  <title>Aziz Zaaine | Full Stack &amp; DevOps — Bac+4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-identity p { margin: 5px 0 0; color: var(--muted); font-size: 11px; font-weight: 500; }
+    .hero-stats { flex-wrap: wrap; gap: 25px; }
+    .social-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .social-links .button { white-space: normal; }
+    .training-section { margin-top: 80px; }
+    .training-meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+    .training-meta span, .training-status { border: 1px solid #00e5ff55; border-radius: 8px; padding: 6px 12px; color: var(--cyan); font-size: 12px; }
+    .training-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .training-card { padding: 24px; border: 1px solid var(--border); border-radius: 15px; background: var(--panel); }
+    .training-card h3 { font-size: 17px; line-height: 1.4; }
+    .training-card ul { padding-left: 18px; color: var(--muted); font-size: 13px; }
+    .training-card li { margin-bottom: 8px; }
+    .training-note { color: var(--muted); font-size: 13px; }
+    @media (max-width: 900px) { .training-grid { grid-template-columns: 1fr; } .site-header nav { flex-wrap: wrap; } }
+    @media (max-width: 600px) { .training-section { margin-top: 45px; } }
+  </style>
+</head>
+<body>
+  <div id="page-loader" class="page-loader" role="status" hidden>
+    <span class="loader-ring" aria-hidden="true"></span>
+    <span class="loader-label">Zaaine DevOps — Chargement…</span>
+  </div>
+  <div class="background-grid" aria-hidden="true"></div>
+  <!-- NAVIGATION -->
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+      <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+      <span>Zaaine <b>DevOps</b></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a class="nav-link active" href="#accueil">⌂ <span>Accueil</span></a>
+      <a class="nav-link" href="#apropos">◉ <span>À propos</span></a>
+      <a class="nav-link" href="#formation">◇ <span>Formation</span></a>
+      <a class="nav-link" href="#projets">▣ <span>Projets</span></a>
+      <a class="nav-link" href="#contact">✉ <span>Contact</span></a>
+    </nav>
+    <a class="availability" href="#contact"><span class="pulse" aria-hidden="true"></span>Disponible pour opportunités</a>
+  </header>
+  <main>
+    <!-- ACCUEIL -->
+    <section class="hero section" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>FULL STACK • DEVOPS • INFRASTRUCTURE</p>
+        <h1>Je développe.<br>Je déploie.<br><span class="gradient-text">J'automatise.</span></h1>
+        <p class="hero-description" id="intro">Développeur Full Stack diplômé Bac+4 en conception et développement d'applications, actuellement étudiant en administration système et DevOps de niveau Bac+4. Je conçois des applications, déploie des services et automatise des infrastructures informatiques.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projets">Explorer mes projets <span aria-hidden="true">↗</span></a>
+          <a class="button button-ghost" href="#contact">Me contacter</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="project-count">12</strong><span>Projets réalisés</span></div>
+          <div><strong id="skill-count">17</strong><span>Compétences</span></div>
+          <div><strong>Bac+4</strong><span>Diplômé CDA</span></div>
+          <div><strong>Bac+4</strong><span>DevOps en cours</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="orbit orbit-three" aria-hidden="true"></div>
+        <div class="core profile-core">
+          <img src="assets/images/profile.webp" alt="Portrait professionnel d'Aziz Zaaine" class="profile-photo" width="250" height="250">
+        </div>
+        <div class="profile-identity">
+          <h3>Aziz Zaaine</h3>
+          <span>FULL STACK &amp; DEVOPS</span>
+          <p>Étudiant Bac+4 — Administration système &amp; DevOps</p>
+        </div>
+        <span class="floating-tag tag-top" aria-hidden="true">LINUX // ANSIBLE</span>
+        <span class="floating-tag tag-bottom" aria-hidden="true">INFRASTRUCTURE AS CODE</span>
+        <span class="visual-dot dot-one" aria-hidden="true"></span>
+        <span class="visual-dot dot-two" aria-hidden="true"></span>
+      </div>
+    </section>
+    <!-- À PROPOS -->
+    <section class="about-panel section" id="apropos">
+      <div class="about-text">
+        <p class="section-kicker">01 / À PROPOS</p>
+        <h2>Concevoir.<br>Sécuriser.<br><span class="gradient-text">Automatiser.</span></h2>
+        <p id="about-description">Titulaire d'un Bac+4 en conception et développement d'applications (CDA), je poursuis actuellement une formation de niveau Bac+4 en administration système et DevOps afin de développer une double compétence en développement logiciel et infrastructure informatique. Mon parcours s'articule autour de l'administration des systèmes Linux, des réseaux, de la sécurité, de l'automatisation et de l'Infrastructure as Code (IaC). Mon objectif est de maîtriser l'ensemble du cycle de vie d'une application, de sa conception à son exploitation. Fort de 13 années d'expérience en management, j'associe compétences techniques, leadership, rigueur, autonomie et compréhension des enjeux opérationnels de l'entreprise.</p>
+        <div class="skill-tags" id="skill-tags"></div>
+      </div>
+      <div class="skills-side">
+        <p class="section-kicker">ENVIRONNEMENT TECHNIQUE</p>
+        <h3>Mes compétences</h3>
+        <div id="skills-list" class="skills-list"></div>
+      </div>
+    </section>
+    <!-- FORMATION -->
+    <section class="training-section section" id="formation" aria-labelledby="training-title">
+      <p class="section-kicker">02 / FORMATION EN COURS</p>
+      <h2 id="training-title">Administrateur système <span class="gradient-text">DevOps</span></h2>
+      <p class="training-note">Je prépare le titre professionnel Administrateur système DevOps chez SJT. Les compétences ci-dessous correspondent aux objectifs de ma formation, et non à des acquis déjà validés.</p>
+      <div class="training-meta"><span>RNCP42532 • Niveau 6</span><span>1 225 h de formation</span><span>735 h en centre</span><span>490 h en entreprise</span></div>
+      <div class="training-grid">
+        <article class="training-card"><p class="section-kicker">RNCP42532BC01</p><h3>Automatiser le déploiement d’une infrastructure dans le cloud</h3><span class="training-status">Compétences visées</span><ul><li>Administration avancée de Linux</li><li>Automatisation avec Python et Ansible</li><li>Infrastructure as Code (IaC)</li><li>Sécurisation et mise en production des infrastructures cloud</li></ul></article>
+        <article class="training-card"><p class="section-kicker">RNCP42532BC02</p><h3>Déployer en continu une application</h3><span class="training-status">Compétences visées</span><ul><li>Environnements de test et gestion des données</li><li>Conteneurisation</li><li>Orchestration avec Kubernetes</li><li>Git et intégration / déploiement continus (CI/CD)</li></ul></article>
+        <article class="training-card"><p class="section-kicker">RNCP42532BC03</p><h3>Superviser les services déployés</h3><span class="training-status">Compétences visées</span><ul><li>Supervision des services et infrastructures</li><li>Gestion des incidents</li><li>Veille technologique</li></ul></article>
+      </div>
+      <p class="training-note">Compétences transversales : utilisation responsable et éthique de l’intelligence artificielle, anglais professionnel et projets certifiants.</p>
+      <a class="button button-ghost" href="https://www.francecompetences.fr/recherche/rncp/42532/" target="_blank" rel="noopener noreferrer">Consulter la certification RNCP ↗</a>
+    </section>
+    <!-- PROJETS -->
+    <section class="projects-section section" id="projets">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">03 / RÉALISATIONS TECHNIQUES</p>
+          <h2>Projets <span class="gradient-text">DevOps &amp; Full Stack</span></h2>
+        </div>
+        <span class="heading-note">Du code à l'infrastructure <span>↘</span></span>
+      </div>
+      <!-- Les filtres et cartes sont générés par script.js. -->
+      <div class="project-grid" id="project-grid">
+        <p class="loading">Chargement des réalisations techniques…</p>
+      </div>
+      <noscript><p>Activez JavaScript pour consulter les projets dynamiques.</p></noscript>
+      <div class="social-links">
+        <a class="button button-ghost" href="https://portfolio.zaaine.com" target="_blank" rel="noopener noreferrer">Voir mon portfolio Full Stack ↗</a>
+        <a class="button button-ghost" href="https://zaaine.com" target="_blank" rel="noopener noreferrer">Visiter mon site personnel ↗</a>
+      </div>
+    </section>
+    <!-- CONTACT -->
+    <section class="contact-panel section" id="contact">
+      <div>
+        <p class="section-kicker">04 / CONTACT</p>
+        <h2>Construisons ensemble<br><span class="gradient-text">les infrastructures de demain.</span></h2>
+        <p id="contact-text">Actuellement en formation Bac+4 en administration système et DevOps, je suis ouvert aux opportunités professionnelles me permettant de mettre en pratique ma double compétence en développement applicatif et infrastructure informatique.</p>
+        <div class="social-links">
+          <a class="button button-ghost" href="https://portfolio.zaaine.com" target="_blank" rel="noopener noreferrer">Portfolio Full Stack ↗</a>
+          <a class="button button-ghost" href="https://zaaine.com" target="_blank" rel="noopener noreferrer">Site personnel ↗</a>
+        </div>
+      </div>
+      <a class="button button-primary" id="email-link" href="mailto:contact@zaaine.com">Envoyer un message <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <!-- FOOTER -->
+  <footer>
+    <a class="brand footer-brand" href="#accueil"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>Zaaine <b>DevOps</b></a>
+    <span>© <span id="year">2026</span> • Develop. Deploy. Automate.</span>
+    <a class="back-top" href="#accueil">Retour en haut ↑</a>
+  </footer>
+  <script src="animations.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
