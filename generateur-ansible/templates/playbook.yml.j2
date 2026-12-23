@@ -1,0 +1,91 @@
+---
+- name: "{{ nom_du_projet }}"
+  hosts: "{{ groupe_cible }}"
+  become: true
+
+  vars:
+    port_web: {{ port_web }}
+    repertoire_destination: "{{ repertoire_destination }}"
+
+  tasks:
+
+    - name: Installer les paquets nécessaires
+      ansible.builtin.apt:
+        name:
+{% for paquet in paquets %}
+          - "{{ paquet }}"
+{% endfor %}
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Créer le répertoire du portfolio
+      ansible.builtin.file:
+        path: "{{ repertoire_destination }}"
+        state: directory
+        owner: "{{ proprietaire }}"
+        group: "{{ groupe }}"
+        mode: "0755"
+
+    - name: Déployer les fichiers du portfolio
+      ansible.builtin.copy:
+        src: "{% raw %}{{ item }}{% endraw %}"
+        dest: "{{ repertoire_destination }}/"
+        owner: "{{ proprietaire }}"
+        group: "{{ groupe }}"
+        mode: "0644"
+        directory_mode: "0755"
+      loop:
+{% for fichier in fichiers_portfolio %}
+        - "{{ repertoire_source }}/{{ fichier }}"
+{% endfor %}
+
+    - name: Configurer le Virtual Host Apache
+      ansible.builtin.template:
+        src: ../templates/portfolio.conf.j2
+        dest: /etc/apache2/sites-available/portfolio.conf
+        mode: "0644"
+      notify: Recharger Apache
+
+    - name: Activer le site portfolio
+      ansible.builtin.file:
+        src: /etc/apache2/sites-available/portfolio.conf
+        dest: /etc/apache2/sites-enabled/portfolio.conf
+        state: link
+      notify: Recharger Apache
+
+    - name: Désactiver le site Apache par défaut
+      ansible.builtin.file:
+        path: /etc/apache2/sites-enabled/000-default.conf
+        state: absent
+      notify: Recharger Apache
+
+    - name: Vérifier la configuration Apache
+      ansible.builtin.command: apache2ctl configtest
+      changed_when: false
+
+    - name: Démarrer et activer Apache
+      ansible.builtin.service:
+        name: "{{ service_web }}"
+        state: started
+        enabled: true
+
+    - name: Exécuter les handlers
+      ansible.builtin.meta: flush_handlers
+
+    - name: Vérifier la disponibilité du portfolio
+      ansible.builtin.uri:
+        url: "http://localhost:{{ port_web }}/"
+        status_code: 200
+        return_content: true
+
+    - name: Afficher les informations du déploiement
+      ansible.builtin.debug:
+        msg: "Portfolio déployé en {{ environnement }} sur le port {{ port_web }}"
+
+  handlers:
+
+    - name: Recharger Apache
+      ansible.builtin.service:
+        name: "{{ service_web }}"
+        state: reloaded

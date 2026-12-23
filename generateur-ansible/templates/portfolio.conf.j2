@@ -1,0 +1,15 @@
+<VirtualHost *:{{ port_web }}>
+    ServerName portfolio.local
+
+    DocumentRoot {{ repertoire_destination }}
+    DirectoryIndex index.html
+
+    <Directory {{ repertoire_destination }}>
+        Options -Indexes
+        AllowOverride None
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/portfolio-error.log
+    CustomLog ${APACHE_LOG_DIR}/portfolio-access.log combined
+</VirtualHost>

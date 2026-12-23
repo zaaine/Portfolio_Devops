@@ -1,0 +1,25 @@
+nom_du_projet: "Deploiement Portfolio DevOps"
+groupe_cible: "webservers"
+utilisateur: "admin"
+
+paquets:
+  - apache2
+  - curl
+
+port_web: 80
+environnement: "production"
+
+service_web: "apache2"
+repertoire_source: "/home/ansible-control/portfolioDevops"
+repertoire_destination: "/var/www/portfolio"
+
+proprietaire: "root"
+groupe: "www-data"
+
+fichiers_portfolio:
+  - index.html
+  - style.css
+  - script.js
+  - animations.js
+  - data.json
+  - assets
