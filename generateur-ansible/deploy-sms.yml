@@ -1,0 +1,101 @@
+---
+- name: Deployer le Portfolio DevOps avec Infobip
+  hosts: localhost
+  connection: local
+  become: true
+
+  vars_files:
+    - vault.yml
+
+  tasks:
+
+    - name: Installer Nginx
+      ansible.builtin.apt:
+        name:
+          - nginx
+          - ca-certificates
+        state: present
+
+    - name: Creer le repertoire du portfolio
+      ansible.builtin.file:
+        path: /var/www/portfolio
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Deployer les fichiers du portfolio
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../{{ item }}"
+        dest: /var/www/portfolio/
+        owner: root
+        group: root
+        mode: "0644"
+        directory_mode: "0755"
+      loop:
+        - index.html
+        - style.css
+        - script.js
+        - animations.js
+        - data.json
+        - assets
+
+    - name: Creer le repertoire des secrets
+      ansible.builtin.file:
+        path: /etc/nginx/secrets
+        state: directory
+        owner: root
+        group: root
+        mode: "0700"
+
+    - name: Generer la configuration Infobip
+      ansible.builtin.template:
+        src: templates/infobip.conf.j2
+        dest: /etc/nginx/secrets/infobip.conf
+        owner: root
+        group: root
+        mode: "0600"
+      no_log: true
+      diff: false
+      notify: Recharger Nginx
+
+    - name: Generer la configuration Nginx
+      ansible.builtin.template:
+        src: templates/portfolio-nginx.conf.j2
+        dest: /etc/nginx/sites-available/portfolio.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Recharger Nginx
+
+    - name: Activer le site portfolio
+      ansible.builtin.file:
+        src: /etc/nginx/sites-available/portfolio.conf
+        dest: /etc/nginx/sites-enabled/portfolio.conf
+        state: link
+      notify: Recharger Nginx
+
+    - name: Verifier la configuration Nginx
+      ansible.builtin.command: nginx -t
+      changed_when: false
+
+    - name: Demarrer et activer Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Executer les handlers
+      ansible.builtin.meta: flush_handlers
+
+    - name: Verifier la disponibilite du portfolio
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        status_code: 200
+
+  handlers:
+
+    - name: Recharger Nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded

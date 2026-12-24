@@ -1,0 +1,56 @@
+limit_req_zone $server_name zone=portfolio_sms:1m rate=1r/m;
+
+server {
+
+    listen 80;
+    listen [::]:80;
+
+    server_name localhost 127.0.0.1;
+
+    root /var/www/portfolio;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location = /api/contact {
+
+        allow 127.0.0.1;
+        allow ::1;
+        deny all;
+
+        if ($request_method != POST) {
+            return 405;
+        }
+
+        if ($http_x_portfolio_tp != "1") {
+            return 403;
+        }
+
+        if ($args != "") {
+            return 400;
+        }
+
+        limit_req zone=portfolio_sms;
+        limit_req_status 429;
+
+        client_max_body_size 1k;
+
+        proxy_pass_request_headers off;
+
+        proxy_set_header Host jr8zrv.api.infobip.com;
+        proxy_set_header Content-Type application/json;
+        proxy_set_header Accept application/json;
+
+        include /etc/nginx/secrets/infobip.conf;
+
+        proxy_ssl_server_name on;
+        proxy_ssl_verify on;
+        proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+
+        proxy_next_upstream off;
+
+        proxy_pass https://jr8zrv.api.infobip.com/sms/3/messages;
+    }
+}

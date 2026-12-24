@@ -1,0 +1,3 @@
+proxy_set_header Authorization "App {{ infobip_api_key }}";
+
+proxy_set_body '{"messages":[{"sender":"{{ infobip_sender }}","destinations":[{"to":"{{ infobip_recipient }}"}],"content":{"text":"Nouveau mail sur votre Portfolio DevOps."}}]}';
