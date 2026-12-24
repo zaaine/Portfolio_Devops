@@ -414,6 +414,47 @@ function safeURL(value, allowLocal = false) {
   return "";
 }
 
+// ==========================================
+// GESTION DU FORMULAIRE DE CONTACT
+// ==========================================
+
+function initContactForm() {
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("contact-status");
+    const button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        status.textContent = "Envoi en cours...";
+
+        try {
+
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                    "X-Portfolio-TP": "1"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`Erreur HTTP : ${response.status}`);
+            }
+            const result = await response.json();
+            console.log(result);
+            const group = result.messages?.[0]?.status?.groupName;
+            if (!["PENDING", "DELIVERED"].includes(group)) {
+                throw new Error("Demande SMS refusée");
+            }
+            status.textContent = "Demande SMS acceptée !";
+            form.reset();
+        } catch (error) {
+            status.textContent = "Erreur : " + error.message;
+        } finally {
+            button.disabled = false;
+        }
+    });
+}
 
 // ==========================================
 // INITIALISATION
@@ -425,5 +466,6 @@ document.addEventListener("DOMContentLoaded", () => {
     new Date().getFullYear();
 
   loadPortfolio();
+   initContactForm();
 
 });
