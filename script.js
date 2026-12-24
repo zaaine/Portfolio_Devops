@@ -430,12 +430,19 @@ function initContactForm() {
 
         try {
 
-            const response = await fetch("/api/contact", {
-                method: "POST",
-                headers: {
-                    "X-Portfolio-TP": "1"
-                }
-            });
+            const isOVH = [
+    "portfolio.zaaine.com",
+    "www.portfolio.zaaine.com"
+].includes(window.location.hostname);
+
+const endpoint = isOVH ? "/contact.php" : "/api/contact";
+
+const response = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+        "X-Portfolio-TP": "1"
+    }
+});
 
             if (!response.ok) {
                 throw new Error(`Erreur HTTP : ${response.status}`);
